@@ -1,0 +1,116 @@
+# =====================================================================
+#  FÁBRICA DE NOVELINHAS — configuração da série
+#  Edite à vontade. Tudo que está aqui vira contexto para o roteirista (Claude).
+# =====================================================================
+
+serie:
+  nome: "Feira do Mondubim"
+  idioma: "pt-BR"
+  premissa: >
+    Novelinha de humor ambientada numa feira livre de bairro em Fortaleza.
+    As frutas e verduras são vizinhas de banca e vivem fofocas, rivalidades
+    de preço, paqueras e confusões do dia a dia, com sotaque e expressões
+    cearenses. Humor leve, sem humilhar ninguém.
+  estilo_visual: >
+    Animação 3D estilizada estilo longa-metragem infantil, personagens frutas
+    antropomórficas com olhos grandes e expressivos, braços e pernas finos,
+    cores vibrantes, iluminação de fim de tarde, cenário de feira livre
+    nordestina com toldos coloridos, caixotes de madeira e chão de pedra.
+  regras_de_conteudo:
+    - "Nada de violência, abuso, traição humilhante, gordofobia, racismo ou preconceito regional."
+    - "Conflitos se resolvem com humor; ninguém é ridicularizado pela aparência."
+    - "Sem marcas, celebridades ou personagens de terceiros."
+    - "Cada episódio precisa ter começo, virada e gancho para o próximo."
+  publico: "adultos e adolescentes"   # se o público for CRIANÇAS, mude made_for_kids para true
+
+# ---------------------------------------------------------------------
+#  Personagens fixos (a "bíblia"). A primeira execução gera uma imagem de
+#  referência de cada um em personagens/<id>.png — revise e troque se quiser.
+# ---------------------------------------------------------------------
+personagens:
+  - id: cajuzinho
+    nome: "Cajuzinho"
+    aparencia: "caju vermelho-alaranjado com a castanha em cima como um topete, sorriso largo, boné virado para trás"
+    personalidade: "malandro gente boa, vive inventando esquema para vender mais, fala rápido"
+    voz: "voz masculina jovem, animada, sotaque cearense carregado"
+    voz_gemini: "Puck"           # voz grátis do Gemini TTS
+    voz_elevenlabs_id: ""    # só se usar audio.modo = elevenlabs (pago)
+  - id: dona_graviola
+    nome: "Dona Graviola"
+    aparencia: "graviola verde com espinhos macios, óculos de armação dourada, avental florido, coque de folhas"
+    personalidade: "dona da banca mais antiga, fofoqueira oficial da feira, coração enorme"
+    voz: "voz feminina madura, dramática, sotaque cearense"
+    voz_gemini: "Sulafat"           # voz grátis do Gemini TTS
+    voz_elevenlabs_id: ""
+  - id: seu_coco
+    nome: "Seu Coco"
+    aparencia: "coco verde com canudinho, chapéu de palha, bigodão branco de fibra de coco"
+    personalidade: "aposentado calmo que dá conselhos filosóficos tortos, rival amigável da Dona Graviola"
+    voz: "voz masculina grave e lenta, sotaque do sertão"
+    voz_gemini: "Algenib"           # voz grátis do Gemini TTS
+    voz_elevenlabs_id: ""
+  - id: pitaya
+    nome: "Pitaya"
+    aparencia: "pitaya rosa-choque com escamas verdes, celular na mão, brincos de argola"
+    personalidade: "influencer recém-chegada de São Paulo, tenta 'modernizar' a feira, gera choques culturais"
+    voz: "voz feminina jovem, sotaque paulistano"
+    voz_gemini: "Zephyr"           # voz grátis do Gemini TTS
+    voz_elevenlabs_id: ""
+
+# ---------------------------------------------------------------------
+episodio:
+  cenas: 4                 # nº de cenas por episódio
+  segundos_por_cena: 10    # 4 a 15 (limite do Seedance 2.0 Mini)
+  cenas_animadas: 4        # quantas cenas são animadas (PAGO). As demais ganham movimento
+                           # de câmera sobre a imagem (grátis). 2 = metade do custo.
+  formato: "9:16"
+  legendas: true
+
+# ---------------------------------------------------------------------
+#  Ferramentas — o padrão usa tudo grátis, menos a animação do Kling.
+# ---------------------------------------------------------------------
+producao:
+  roteiro_provedor: "gemini"                 # gemini (GRÁTIS) | claude (pago)
+  roteiro_modelo_gemini: "gemini-3.6-flash"
+  roteiro_modelo_claude: "claude-sonnet-5-5"
+
+  imagem_provedor: "cloudflare"              # cloudflare (GRÁTIS) | nanobanana (pago)
+  imagem_modelo_cloudflare: "@cf/black-forest-labs/flux-2-klein-9b"
+  imagem_modelo_nanobanana: "gemini-nano-banana-2.1"
+
+  video_provedor: "atlas"                    # atlas (Seedance, mais barato) | kling (mais caro)
+  video_modelo_atlas: "bytedance/seedance-2.0-mini/image-to-video"
+                           # alternativas na mesma conta: "bytedance/seedance-2.0-fast/image-to-video"
+                           # (mais qualidade e mais caro; confira o nome exato no site da Atlas)
+                           # ou "bytedance/seedance-2.0/image-to-video" (o melhor e o mais caro)
+  video_resolucao: "720p"                    # 720p | 1080p (1080p custa mais)
+
+  audio:
+    modo: "gemini_tts"     # gemini_tts = voz GRÁTIS do Gemini, fixa por personagem (sem sincronia labial)
+                           # nativo     = o modelo de vídeo gera a fala com boca sincronizada (mais caro)
+                           # elevenlabs = vozes da ElevenLabs (pago)
+    tts_modelo: "gemini-3.1-flash-tts-preview"
+
+  musica_de_fundo: "musicas/"      # MP3 livres de direitos (Biblioteca de Áudio do YouTube)
+  volume_musica: 0.12
+
+orcamento:
+  # trava de segurança: o episódio NÃO é gerado se a estimativa passar disso
+  max_usd_por_episodio: 4.00
+  preco_video_usd_por_segundo:     # confira os preços atuais no painel de cada serviço
+    atlas: 0.056                   # Seedance 2.0 Mini na Atlas Cloud (dez/2026; promoções podem baixar)
+    kling_720p_audio: 0.126        # tabela oficial Kling 3.0 (dez/2026)
+    kling_720p_mudo: 0.084
+    kling_1080p_audio: 0.168
+    kling_1080p_mudo: 0.112
+
+publicacao:
+  youtube:
+    ativo: true
+    privacidade: "public"          # vira "private" automaticamente se o projeto não for auditado
+    made_for_kids: false
+    categoria_id: "23"             # Comedy
+  tiktok:
+    ativo: true
+    privacidade: "PUBLIC_TO_EVERYONE"   # app não auditado só consegue SELF_ONLY
+  hashtags_fixas: ["#novelinha", "#frutas", "#humor", "#ceara", "#animacao"]
